@@ -1,6 +1,17 @@
 # rastreador-precios-pe
 
-Rastreador de precios para tiendas online de Perú. **Pegas la URL de un producto** (de cualquier categoría) y el sistema revisa su precio a diario, guarda el historial y avisa cuando baja o cuando una tienda deja de responder.
+[![CI](https://github.com/CristhianBravo865/rastreador-precios-pe/actions/workflows/ci.yml/badge.svg)](https://github.com/CristhianBravo865/rastreador-precios-pe/actions/workflows/ci.yml)
+[![Revisión diaria](https://github.com/CristhianBravo865/rastreador-precios-pe/actions/workflows/daily.yml/badge.svg)](https://github.com/CristhianBravo865/rastreador-precios-pe/actions/workflows/daily.yml)
+![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-3776ab)
+[![Licencia MIT](https://img.shields.io/badge/licencia-MIT-green)](LICENSE)
+
+Rastreador de precios para tiendas online de Perú. **Pegas la URL de un producto** (de cualquier categoría) y el sistema revisa su precio a diario, guarda el historial, detecta descuentos inflados y registra cuándo una tienda deja de responder.
+
+**[Ver el dashboard en vivo](https://cristhianbravo865.github.io/rastreador-precios-pe/)**, que se actualiza solo después de cada revisión diaria.
+
+![Página de un producto en el dashboard: mejor oferta, descuento real contra la mediana de 30 días e historial de precios por tienda](docs/img/dashboard-producto.png)
+
+*Datos reales: un POCO X8 Pro seguido en cuatro tiendas desde el 24 de noviembre. El "22 % de descuento" que anuncia la tienda es en realidad 0.6 % contra la mediana de los últimos 30 días.*
 
 > Estado: **hito 4, dashboard**. Se agregan productos por URL, se revisan a diario y se publican en un dashboard estático. Todavía no hay alertas.
 
@@ -62,6 +73,8 @@ Cada tienda escribe en su propio archivo, así que Actions y la PC pueden subir 
 ## Dashboard
 
 Sitio estático en GitHub Pages, regenerado después de cada revisión. Muestra el estado de cada tienda, la mejor oferta actual de cada producto (solo las ofertas frescas, disponibles y de la variante correcta), el descuento anunciado frente al descuento contra la mediana propia de 30 días, y el historial por tienda.
+
+![Inicio del dashboard: estado de cada tienda y la mejor oferta de cada producto, con avisos de vendedor tercero y precio tachado inflado](docs/img/dashboard-inicio.png)
 
 Todo el cálculo está en Python y el frontend solo dibuja un contrato JSON versionado. Para cambiar el diseño se toca `web/`, sin tocar Python. Cómo trabajar en él, con datos de ejemplo: [docs/DASHBOARD.md](docs/DASHBOARD.md). Por qué está hecho así: [ADR-002](docs/decisions/002-dashboard-contrato-json.md).
 
